@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Кинопоиск — GO СМОТРЕТЬ",
+  "version": "1.0.0",
+  "description": "Добавляет на страницы фильмов и сериалов Кинопоиска кнопку «GO СМОТРЕТЬ», которая открывает текущую страницу в новой вкладке.",
+
+  "host_permissions": [
+    "*://*.kinopoisk.ru/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.kinopoisk.ru/*",
+        "http://*.kinopoisk.ru/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
